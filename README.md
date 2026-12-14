@@ -22,6 +22,8 @@ Azurite provides a local instance of the Azure services (Blob, Table, Queue).
 An Azure client container will run alongside the Azurite container to provide the needed table and fields to access the feedback with no errors.
 This will allow you to run the School Account services locally and test this component using a local tool such as Azure Storage Explorer.
 
+The same container also uploads the census guidance content to a public `schoolaccount-guidance-content` blob container, which CollectAPI points at in development. It reads the JSON files from a sibling checkout of SchoolAccount-Web-Infra (`../SchoolAccount-Web-Infra/guidance-content`). If yours is somewhere else, set `GUIDANCE_CONTENT_DIR` to that folder. After changing the content, run `docker compose run --rm azurite-init` to upload it again.
+
 ## Local Running
 
 To run all containers, run the command:
