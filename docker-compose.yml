@@ -133,7 +133,7 @@ services:
         az storage table create --name RegisteredUsers &&
         az storage entity insert --table-name RegisteredUsers \
           --if-exists replace \
-          --entity PartitionKey="paul.custance@education.gov.uk" RowKey="3526913" Email="paul.custance@education.gov.uk" OrganisationId="3526913" "OrganisationId@odata.type=Edm.String" GuidanceVariant="step-by-step" &&
+          --entity PartitionKey="paul.custance@education.gov.uk" RowKey="3526913" Email="paul.custance@education.gov.uk" Laestab="3526913" "Laestab@odata.type=Edm.String" GuidanceVariant="step-by-step" &&
         az storage container create --name schoolaccount-guidance-content --public-access blob &&
         az storage blob upload-batch --destination schoolaccount-guidance-content \
           --source /guidance-content --pattern "*.json" --content-type application/json --overwrite

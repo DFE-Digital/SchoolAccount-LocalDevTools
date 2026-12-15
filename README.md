@@ -39,7 +39,7 @@ This will allow you to run the School Account services locally and test this com
 
 The same container also uploads the census guidance content to a public `schoolaccount-guidance-content` blob container, which SchoolAccount-Web points at in development. It reads the JSON files from [guidance-content](./guidance-content). After changing the content, run `docker compose run --rm azurite-init` to upload it again.
 
-It also creates the `RegisteredUsers` table and seeds it with a developer's details. Each row is keyed by the lowercased email (`PartitionKey`) and organisation id (`RowKey`), and its `GuidanceVariant` (`step-by-step` or `links`) picks the guidance style for A/B testing. Add a row for yourself in [docker-compose.yml](./docker-compose.yml) to sign in as a registered user.
+It also creates the `RegisteredUsers` table and seeds it with a developer's details. Each row is keyed by the lowercased email (`PartitionKey`) and LAESTAB (`RowKey`), and its `GuidanceVariant` (`step-by-step` or `links`) picks the guidance style for A/B testing. Add a row for yourself in [docker-compose.yml](./docker-compose.yml) to sign in as a registered user.
 
 ## Local Running
 
