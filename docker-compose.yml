@@ -130,6 +130,10 @@ services:
         az storage entity insert --table-name SchoolAccountFeedback \
           --if-exists replace \
           --entity PartitionKey="1A234B56-C7DE-891F-G012-345H678IJ9K1" RowKey="1abc2d3e-4fg5-67h8-i9jk-l1m012nop345" Message="this is an initial feedback seed data" Ukprn="12345678" &&
+        az storage table create --name RegisteredUsers &&
+        az storage entity insert --table-name RegisteredUsers \
+          --if-exists replace \
+          --entity PartitionKey="paul.custance@education.gov.uk" RowKey="3526913" Email="paul.custance@education.gov.uk" OrganisationId="3526913" "OrganisationId@odata.type=Edm.String" GuidanceVariant="step-by-step" &&
         az storage container create --name schoolaccount-guidance-content --public-access blob &&
         az storage blob upload-batch --destination schoolaccount-guidance-content \
           --source /guidance-content --pattern "*.json" --content-type application/json --overwrite
