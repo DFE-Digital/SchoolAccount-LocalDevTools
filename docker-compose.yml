@@ -122,7 +122,7 @@ services:
     environment:
       AZURE_STORAGE_CONNECTION_STRING: "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;TableEndpoint=http://azurite:10002/devstoreaccount1;BlobEndpoint=http://azurite:10000/devstoreaccount1;"
     volumes:
-      - ${GUIDANCE_CONTENT_DIR:-./guidance-content}:/guidance-content:ro
+      - ./guidance-content:/guidance-content:ro
     entrypoint: [ "/bin/sh", "-c" ]
     command:
       - |
